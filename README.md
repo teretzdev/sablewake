@@ -7,26 +7,26 @@ Small-to-medium cyberpunk island city, year 2089: a plan, a Worldsmith generator
 ## Where the files are
 
 - **GitHub repo:** https://github.com/teretzdev/sablewake (public, branch `main`) — README, full chat export, Worldsmith sync report, city data JSON (`data/`), generator plan (`worldsmith/plan.json`), folder ids, requirements, package.json.
-- **Google Drive folder "Sablewake Handoff":** https://drive.google.com/drive/folders/1FzRSV6nScWqm1jWeQvkAh7fy1i7q3R_D (anyone with the link) — README and chat export.
-- **LOCAL ONLY** (full working folder, not on GitHub or Drive): `/workspace/chats/b23831e86f64296d9beac1ea` — everything below marked LOCAL ONLY. Copy it from there when the workspace is reachable.
+- **Google Drive folder "Sablewake Handoff":** https://drive.google.com/drive/folders/1FzRSV6nScWqm1jWeQvkAh7fy1i7q3R_D (anyone with the link) — README, the chat export, and the full bundle `sablewake-handoff.zip` (16.8 MB, 243 files, no login needed: https://drive.google.com/file/d/16kUXt8siOMGNoQcfbIvC5XAZVLOFQNdx/view).
+- **Workspace copy:** `/workspace/chats/b23831e86f64296d9beac1ea` — the working folder. Everything marked "Drive zip + local" below is in `sablewake-handoff.zip` on Drive and in this folder. The zip leaves out `node_modules/`, `dist/`, `.git/`, the duplicate `assets/fonts/` and `output/Sablewake.glb` (same as `public/models/Sablewake.glb`).
 
 | Path | What it is | Where |
 |---|---|---|
 | `README.md` | This file | GitHub + Drive + local |
 | `docs/HANDOFF_CONVERSATION.md` | Full chat export (all user messages, assistant replies, key tool results) | GitHub + Drive + local |
-| `docs/CITY_PLAN.md` | City plan: 7 districts, sites, factions, mecha law, metro, events | LOCAL ONLY |
+| `docs/CITY_PLAN.md` | City plan: 7 districts, sites, factions, mecha law, metro, events | Drive zip + local |
 | `data/city.json`, `data/lore.json`, `data/sites.json` | Machine-readable city data (also in `public/data/`) | GitHub + local |
-| `docs/SCRAPYARD_CIRCUIT.md` | Scrapyard Circuit — Game and Raid Design (user-supplied, 1,392 lines) | LOCAL ONLY |
+| `docs/SCRAPYARD_CIRCUIT.md` | Scrapyard Circuit — Game and Raid Design (user-supplied, 1,392 lines) | Drive zip + local |
 | `docs/WORLDSMITH_SYNC.md` | Worldsmith sync report: folder, 23 generator docs, 6 maps, 1 document | GitHub + local |
 | `worldsmith/plan.json`, `worldsmith/folders.json` | 23 generator prompts + Worldsmith doc ids; folder ids | GitHub + local |
-| `worldsmith/items/<key>/` | 24 saved Worldsmith items: `content.md`, `worldsmith-doc.json`, `meta.json`, `prompt.txt`, `completion.json` | LOCAL ONLY |
-| `docs/maps/*.png` | 9 hand-drawn plan maps (city, roads + metro, 7 street maps) | LOCAL ONLY |
-| `docs/maps/worldsmith/*.png` | 6 map PNGs from the Worldsmith map generator (637×590) | LOCAL ONLY |
-| `public/models/Sablewake.glb` | City model: 123,752 triangles, 77 nodes, 203 materials, ~17 MB | LOCAL ONLY (rebuildable) |
-| `index.html`, `src/`, `public/` | Three.js viewer (orbit, day/night, bloom, district views, site panel, events) | LOCAL ONLY |
-| `scripts/` | Python builders for the GLB, maps and docs; `ws_client.js` / `ws_collect.py` for Worldsmith | LOCAL ONLY |
-| `output/view-*.png` | Viewer screenshots (overview, square, neon, mecha, foundry, redline) | LOCAL ONLY |
-| `assets/fonts/`, `public/fonts/` | Orbitron, Rajdhani, Share Tech Mono (SIL Open Font License) | LOCAL ONLY |
+| `worldsmith/items/<key>/` | 24 saved Worldsmith items: `content.md`, `worldsmith-doc.json`, `meta.json`, `prompt.txt`, `completion.json` | Drive zip + local |
+| `docs/maps/*.png` | 9 hand-drawn plan maps (city, roads + metro, 7 street maps) | Drive zip + local |
+| `docs/maps/worldsmith/*.png` | 6 map PNGs from the Worldsmith map generator (637×590) | Drive zip + local |
+| `public/models/Sablewake.glb` | City model: 123,752 triangles, 77 nodes, 203 materials, ~17 MB | Drive zip + local (rebuildable) |
+| `index.html`, `src/`, `public/` | Three.js viewer (orbit, day/night, bloom, district views, site panel, events) | Drive zip + local |
+| `scripts/` | Python builders for the GLB, maps and docs; `ws_client.js` / `ws_collect.py` for Worldsmith | Drive zip + local |
+| `output/view-*.png` | Viewer screenshots (overview, square, neon, mecha, foundry, redline) | Drive zip + local |
+| `assets/fonts/`, `public/fonts/` | Orbitron, Rajdhani, Share Tech Mono (SIL Open Font License) | `public/fonts/` in zip; both local |
 
 ## Must-keep names and rules
 
@@ -60,7 +60,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # numpy + p
 .venv/bin/python scripts/make_docs.py    # rewrites docs/CITY_PLAN.md
 ```
 
-The GitHub copy does not include the code, GLB, maps or fonts. Clone/copy the LOCAL ONLY folder to run the commands above.
+The GitHub copy holds only the text/data subset. Download `sablewake-handoff.zip` from the Drive folder (or copy the workspace folder) to get the code, GLB, maps and fonts, then run the commands above inside it.
 
 ## What to pull into the merged game
 
@@ -71,7 +71,7 @@ The GitHub copy does not include the code, GLB, maps or fonts. Clone/copy the LO
 
 ## Gaps and risks
 
-- GitHub has only the text/docs/data subset. Code, GLB, maps, fonts, doc JSONs and the Scrapyard design are LOCAL ONLY in `/workspace/chats/b23831e86f64296d9beac1ea`.
+- GitHub has only the text/docs/data subset. Code, GLB, maps, fonts, doc JSONs and the Scrapyard design are in `sablewake-handoff.zip` on Drive (and in `/workspace/chats/b23831e86f64296d9beac1ea`). The zip was uploaded through the Drive web page because the Drive upload tool could not read a local file.
 - GitHub Actions did not run on this account (jobs failed with no runner), so a workflow import could not be used. Google Drive upload from a URL worked only for direct URLs (GitHub raw); temporary file hosts returned HTML pages to Drive.
 - Worldsmith map generator is client-side procedural floorplans with no prompt field. Its 6 maps are generic room maps; use `docs/maps/*.png` for the real layout.
 - The 6 PNGs in `docs/maps/worldsmith/` are canvas captures at 637×590, because the Worldsmith Download button failed ("Network Error").
