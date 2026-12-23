@@ -1,0 +1,11 @@
+name: handoff-import
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
